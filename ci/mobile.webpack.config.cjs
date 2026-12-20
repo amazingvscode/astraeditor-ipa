@@ -1,11 +1,18 @@
-// Patched copy of AstraEditor/mobile/webpack.config.cjs for CI (pnpm hoisted layout).
+// Patched copy of AstraEditor/mobile/webpack.config.cjs for CI.
+// The upstream config assumes the author's local layout (mobile/node_modules
+// contains every package, and scratch-gui's build-time generated files exist).
+// In a clean CI checkout we need to help webpack locate packages that pnpm
+// hoists to the desktop workspace root, and stub scratch-gui generated files.
+//
 // Changes vs upstream:
 //   1. font assets: ttf/woff/otf/eot added to the file-loader rule
-//      (monaco-editor ships codicon.ttf, upstream rule only covered woff2)
-//   2. package locations resolved by walking node_modules instead of hard-coded
-//      ./node_modules/<pkg>, because pnpm hoists scratch-blocks/scratch-gui to the
-//      workspace root (desktop/node_modules)
-//   3. optimization.concatenateModules = false, avoids the webpack
+//      (monaco-editor ships codicon.ttf, the upstream rule only covered woff2)
+//   2. resolvePkgDir() walks up node_modules instead of hard-coding
+//      ./node_modules/<pkg>; resolve.modules also gets absolute workspace roots
+//      so packages imported from ../AstraEditor/packages/* can be resolved
+//   3. node-core fallbacks (events/stream/buffer/util/process/fs...) so scratch
+//      packages that expect a bundler-polyfilled Node environment still build
+//   4. optimization.concatenateModules = false, avoids the webpack
 //      ModuleConcatenationPlugin crash "Cannot read properties of undefined
 //      (reading 'module')" on scratch-paint/scratch-gui box.jsx
 const path = require('path');
@@ -30,10 +37,50 @@ const resolvePkgDir = (name) => {
     return path.join(__dirname, 'node_modules', name);
 };
 
+const tryResolve = (request) => {
+    for (const root of searchRoots) {
+        try {
+            return require.resolve(request, {paths: [root]});
+        } catch (e) {
+            /* keep looking */
+        }
+    }
+    return false;
+};
+
 const reactDir = resolvePkgDir('react');
 const reactDomDir = resolvePkgDir('react-dom');
 const scratchGuiDir = resolvePkgDir('scratch-gui');
 const scratchBlocksDir = resolvePkgDir('scratch-blocks');
+const processDir = resolvePkgDir('process');
+const processBrowserPath = fs.existsSync(path.join(processDir, 'browser.js'))
+    ? path.join(processDir, 'browser.js')
+    : 'process/browser';
+
+const moduleDirs = Array.from(new Set([
+    'node_modules',
+    ...searchRoots.map((root) => path.join(root, 'node_modules'))
+].filter((dir) => dir === 'node_modules' || fs.existsSync(dir))));
+
+const fallback = {
+    path: tryResolve('path-browserify'),
+    url: tryResolve('url'),
+    process: processBrowserPath,
+    events: tryResolve('events/'),
+    stream: tryResolve('stream-browserify'),
+    buffer: tryResolve('buffer/'),
+    util: tryResolve('util/'),
+    assert: tryResolve('assert/'),
+    os: tryResolve('os-browserify/browser'),
+    fs: false,
+    child_process: false,
+    net: false,
+    tls: false,
+    crypto: false,
+    http: false,
+    https: false,
+    zlib: false
+};
 
 const base = {
     mode: process.env.NODE_ENV === 'production' ? 'production' : 'development',
@@ -98,14 +145,12 @@ const base = {
         ]
     },
     resolve: {
-        fallback: {
-            "path": require.resolve("path-browserify"),
-            "url": require.resolve("url")
-        }
+        modules: moduleDirs,
+        fallback
     },
     plugins: [
         new ProvidePlugin({
-            process: 'process/browser'
+            process: processBrowserPath
         })
     ],
     optimization: {
@@ -160,12 +205,11 @@ module.exports = {
     ],
     resolve: {
         ...base.resolve,
-        modules: [
-            'node_modules'
-        ],
         alias: {
             'react': reactDir,
             'react-dom': reactDomDir,
+            'process/browser': processBrowserPath,
+            'process/browser.js': processBrowserPath,
             'scratch-gui$': path.join(scratchGuiDir, 'src/index.js'),
             'scratch-gui/': path.join(scratchGuiDir, 'src') + path.sep,
             'scratch-render-fonts$': path.join(scratchGuiDir, 'src/lib/tw-scratch-render-fonts'),
