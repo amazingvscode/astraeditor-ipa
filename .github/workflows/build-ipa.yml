@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        os: [macos-26, macos-15]
+        os: [macos-26]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 150
     env:
@@ -88,6 +88,17 @@ jobs:
           cp -f ci/mobile.webpack.config.cjs "$TARGET"
           node --check "$TARGET"
 
+      - name: Patch menu-bar new-project handler (skip save-before-new)
+        run: |
+          set -euxo pipefail
+          MB="$ROOT/AstraEditor/AstraEditor/packages/scratch-gui/src/components/menu-bar/menu-bar.jsx"
+          test -f "$MB"
+          perl -0pi -e 's/this\.props\.onClickNew\(this\.props\.canSave && this\.props\.canCreateNew\);/this.props.onClickNew(false);/' "$MB"
+          {
+            echo '--- patched new-project call sites ---'
+            grep -n 'onClickNew(' "$MB" || true
+          } | tee "$LOGS/05b-menubar.log"
+
       - name: Build mobile frontend
         working-directory: work/AstraEditor/desktop/mobile
         run: |
@@ -149,8 +160,8 @@ jobs:
         if: always()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ipa-unsigned
-          name: AstraEditor unsigned IPA
+          tag_name: ipa-unsigned-v2
+          name: AstraEditor unsigned IPA v2 (new-project fix)
           fail_on_unmatched_files: false
           files: |
             work/AstraEditor/desktop/mobile/AstraEditor.ipa
