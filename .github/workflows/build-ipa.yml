@@ -66,30 +66,27 @@ jobs:
           set -o pipefail
           rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios 2>&1 | tee "$LOGS/02-rust.log"
 
-      - name: Patch mobile webpack config (fonts / hoisted pkg paths / concatenation)
-        run: |
-          set -euxo pipefail
-          TARGET="$ROOT/AstraEditor/desktop/mobile/webpack.config.cjs"
-          ls -la "$TARGET"
-          cp -f ci/mobile.webpack.config.cjs "$TARGET"
-          node --check "$TARGET"
-          grep -q 'Patched copy of AstraEditor' "$TARGET"
-          grep -n 'concatenateModules' "$TARGET"
-          grep -n 'ttf' "$TARGET"
-          md5sum "$TARGET" ci/mobile.webpack.config.cjs
-          node -e "const c=require(process.argv[1]); if(!c.optimization || c.optimization.concatenateModules!==false) { console.error('PATCH NOT APPLIED'); process.exit(1);} console.log('patch ok, rules='+c.module.rules.length)" "$TARGET" 2>&1 | tee "$LOGS/03-patch.log"
-
       - name: pnpm install (desktop workspace + packages)
         working-directory: work/AstraEditor/desktop
         run: |
           set -o pipefail
-          pnpm install --no-frozen-lockfile 2>&1 | tee "$LOGS/04-pnpm-install.log"
+          pnpm install --no-frozen-lockfile 2>&1 | tee "$LOGS/03-pnpm-install.log"
+
+      - name: Patch mobile webpack config (fonts / hoisted pkg paths / concatenation)
+        run: |
+          set -euxo pipefail
+          TARGET="$ROOT/AstraEditor/desktop/mobile/webpack.config.cjs"
+          cp -f ci/mobile.webpack.config.cjs "$TARGET"
+          node --check "$TARGET"
+          grep -n 'concatenateModules' "$TARGET" | tee "$LOGS/04-patch.log"
+          grep -n 'ttf' "$TARGET" | tee -a "$LOGS/04-patch.log"
+          grep -n 'scratchBlocksDir' "$TARGET" | tee -a "$LOGS/04-patch.log"
 
       - name: Build mobile frontend
         working-directory: work/AstraEditor/desktop/mobile
         run: |
           set -o pipefail
-          node -e "const c=require('./webpack.config.cjs'); if(!c.optimization) { console.error('config on disk is NOT patched'); process.exit(1);} console.log('building with patched config')" | tee "$LOGS/05-frontend.log"
+          node -e "const c=require('./webpack.config.cjs'); if(!c.optimization || c.optimization.concatenateModules!==false) { console.error('config on disk is NOT patched'); process.exit(1);} console.log('building with patched config', c.module.rules.length, 'rules')" | tee "$LOGS/05-frontend.log"
           NODE_OPTIONS=--max-old-space-size=6144 npx cross-env NODE_ENV=production webpack --config webpack.config.cjs 2>&1 | tee -a "$LOGS/05-frontend.log"
           ls -la dist | head -n 40 | tee -a "$LOGS/05-frontend.log"
 
