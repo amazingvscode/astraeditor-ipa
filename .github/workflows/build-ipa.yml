@@ -99,6 +99,12 @@ jobs:
             grep -n 'onClickNew(' "$MB" || true
           } | tee "$LOGS/05b-menubar.log"
 
+      - name: Patch project-state reducer (log every transition)
+        run: |
+          set -euxo pipefail
+          STARED="$ROOT/AstraEditor/AstraEditor/packages/scratch-gui/src/reducers/project-state.js"
+          node ci/patch-state-reducer.js "$STARED" | tee "$LOGS/05d-reducer.log"
+
       - name: Add on-screen debug overlay
         run: |
           set -euxo pipefail
@@ -171,8 +177,8 @@ jobs:
         if: always()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ipa-unsigned-v3-debug
-          name: AstraEditor unsigned IPA v3 (debug overlay)
+          tag_name: ipa-unsigned-v4-debug
+          name: AstraEditor unsigned IPA v4 (state machine + network logs)
           fail_on_unmatched_files: false
           files: |
             work/AstraEditor/desktop/mobile/AstraEditor.ipa
