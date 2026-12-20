@@ -1,4 +1,4 @@
-# run 13 (macos-26)
+# run 14 (macos-26)
 
 ## logs/00-env.log
 ```
@@ -15,7 +15,7 @@ rustc 1.100.1 (20ddd0171 2026-11-25)
 ## logs/01-packages-clone.log
 ```
 Cloning into '/Users/runner/work/astraeditor-ipa/astraeditor-ipa/work/AstraEditor/AstraEditor'...
-Updating files:  23% (2143/9295)Updating files:  24% (2231/9295)Updating files:  25% (2324/9295)Updating files:  26% (2417/9295)Updating files:  27% (2510/9295)Updating files:  28% (2603/9295)Updating files:  29% (2696/9295)Updating files:  30% (2789/9295)Updating files:  31% (2882/9295)Updating files:  32% (2975/9295)Updating files:  33% (3068/9295)Updating files:  34% (3161/9295)Updating files:  35% (3254/9295)Updating files:  36% (3347/9295)Updating files:  37% (3440/9295)Updating files:  38% (3533/9295)Updating files:  39% (3626/9295)Updating files:  40% (3718/9295)Updating files:  40% (3808/9295)Updating files:  41% (3811/9295)Updating files:  42% (3904/9295)Updating files:  43% (3997/9295)Updating files:  44% (4090/9295)Updating files:  45% (4183/9295)Updating files:  46% (4276/9295)Updating files:  47% (4369/9295)Updating files:  48% (4462/9295)Updating files:  49% (4555/9295)Updating files:  50% (4648/9295)Updating files:  51% (4741/9295)Updating files:  52% (4834/9295)Updating files:  53% (4927/9295)Updating files:  54% (5020/9295)Updating files:  55% (5113/9295)Updating files:  56% (5206/9295)Updating files:  57% (5299/9295)Updating files:  58% (5392/9295)Updating files:  59% (5485/9295)Updating files:  60% (5577/9295)Updating files:  61% (5670/9295)Updating files:  62% (5763/9295)Updating files:  63% (5856/9295)Updating files:  64% (5949/9295)Updating files:  65% (6042/9295)Updating files:  66% (6135/9295)Updating files:  67% (6228/9295)Updating files:  68% (6321/9295)Updating files:  69% (6414/9295)Updating files:  69% (6506/9295)Updating files:  70% (6507/9295)Updating files:  71% (6600/9295)Updating files:  72% (6693/9295)Updating files:  73% (6786/9295)Updating files:  74% (6879/9295)Updating files:  75% (6972/9295)Updating files:  76% (7065/9295)Updating files:  77% (7158/9295)Updating files:  78% (7251/9295)Updating files:  79% (7344/9295)Updating files:  80% (7436/9295)Updating files:  81% (7529/9295)Updating files:  82% (7622/9295)Updating files:  83% (7715/9295)Updating files:  84% (7808/9295)Updating files:  85% (7901/9295)Updating files:  86% (7994/9295)Updating files:  87% (8087/9295)Updating files:  88% (8180/9295)Updating files:  89% (8273/9295)Updating files:  90% (8366/9295)Updating files:  91% (8459/9295)Updating files:  92% (8552/9295)Updating files:  93% (8645/9295)Updating files:  94% (8738/9295)Updating files:  95% (8831/9295)Updating files:  95% (8846/9295)Updating files:  96% (8924/9295)Updating files:  97% (9017/9295)Updating files:  98% (9110/9295)Updating files:  99% (9203/9295)Updating files: 100% (9295/9295)Updating files: 100% (9295/9295), done.
+Updating files:   7% (735/9295)Updating files:   8% (744/9295)Updating files:   9% (837/9295)Updating files:  10% (930/9295)Updating files:  11% (1023/9295)Updating files:  12% (1116/9295)Updating files:  13% (1209/9295)Updating files:  14% (1302/9295)Updating files:  15% (1395/9295)Updating files:  16% (1488/9295)Updating files:  16% (1496/9295)Updating files:  17% (1581/9295)Updating files:  18% (1674/9295)Updating files:  19% (1767/9295)Updating files:  20% (1859/9295)Updating files:  21% (1952/9295)Updating files:  21% (1960/9295)Updating files:  22% (2045/9295)Updating files:  23% (2138/9295)Updating files:  24% (2231/9295)Updating files:  25% (2324/9295)Updating files:  26% (2417/9295)Updating files:  27% (2510/9295)Updating files:  28% (2603/9295)Updating files:  29% (2696/9295)Updating files:  30% (2789/9295)Updating files:  30% (2807/9295)Updating files:  31% (2882/9295)Updating files:  32% (2975/9295)Updating files:  33% (3068/9295)Updating files:  34% (3161/9295)Updating files:  35% (3254/9295)Updating files:  36% (3347/9295)Updating files:  37% (3440/9295)Updating files:  38% (3533/9295)Updating files:  39% (3626/9295)Updating files:  40% (3718/9295)Updating files:  40% (3734/9295)Updating files:  41% (3811/9295)Updating files:  42% (3904/9295)Updating files:  43% (3997/9295)Updating files:  44% (4090/9295)Updating files:  45% (4183/9295)Updating files:  46% (4276/9295)Updating files:  47% (4369/9295)Updating files:  48% (4462/9295)Updating files:  49% (4555/9295)Updating files:  50% (4648/9295)Updating files:  51% (4741/9295)Updating files:  52% (4834/9295)Updating files:  53% (4927/9295)Updating files:  54% (5020/9295)Updating files:  55% (5113/9295)Updating files:  56% (5206/9295)Updating files:  57% (5299/9295)Updating files:  58% (5392/9295)Updating files:  59% (5485/9295)Updating files:  60% (5577/9295)Updating files:  61% (5670/9295)Updating files:  62% (5763/9295)Updating files:  63% (5856/9295)Updating files:  64% (5949/9295)Updating files:  65% (6042/9295)Updating files:  66% (6135/9295)Updating files:  67% (6228/9295)Updating files:  68% (6321/9295)Updating files:  69% (6414/9295)Updating files:  70% (6507/9295)Updating files:  71% (6600/9295)Updating files:  72% (6693/9295)Updating files:  73% (6786/9295)Updating files:  73% (6846/9295)Updating files:  74% (6879/9295)Updating files:  75% (6972/9295)Updating files:  76% (7065/9295)Updating files:  77% (7158/9295)Updating files:  78% (7251/9295)Updating files:  79% (7344/9295)Updating files:  80% (7436/9295)Updating files:  81% (7529/9295)Updating files:  82% (7622/9295)Updating files:  83% (7715/9295)Updating files:  84% (7808/9295)Updating files:  85% (7901/9295)Updating files:  86% (7994/9295)Updating files:  87% (8087/9295)Updating files:  88% (8180/9295)Updating files:  89% (8273/9295)Updating files:  90% (8366/9295)Updating files:  91% (8459/9295)Updating files:  92% (8552/9295)Updating files:  93% (8645/9295)Updating files:  94% (8738/9295)Updating files:  95% (8831/9295)Updating files:  96% (8924/9295)Updating files:  97% (9017/9295)Updating files:  98% (9110/9295)Updating files:  99% (9203/9295)Updating files: 100% (9295/9295)Updating files: 100% (9295/9295), done.
 ```
 
 ## logs/02-rust.log
@@ -69,7 +69,7 @@ devDependencies:
 + webpack 5.106.2 (5.114.1 is available)
 + webpack-cli 5.1.4 (7.3.3 is available)
 
-Done in 2m 38.7s using pnpm v11.17.0
+Done in 2m 31.4s using pnpm v11.17.0
 ```
 
 ## logs/06-frontend.log
@@ -98,27 +98,27 @@ Entrypoints:
       index.js
 [39m[22m
 
-webpack 5.106.2 compiled with [1m[33m2 warnings[39m[22m in 79842 ms
+webpack 5.106.2 compiled with [1m[33m2 warnings[39m[22m in 81720 ms
 total 37136
-drwxr-xr-x  277 runner  staff     8864 Dec 20 05:09 .
-drwxr-xr-x   18 runner  staff      576 Dec 20 05:09 ..
--rw-r--r--    1 runner  staff     1807 Dec 20 05:09 1084.js
--rw-r--r--    1 runner  staff      387 Dec 20 05:09 1084.js.LICENSE.txt
--rw-r--r--    1 runner  staff     3306 Dec 20 05:09 11.js
--rw-r--r--    1 runner  staff      387 Dec 20 05:09 11.js.LICENSE.txt
--rw-r--r--    1 runner  staff     2301 Dec 20 05:09 1124.js
--rw-r--r--    1 runner  staff      387 Dec 20 05:09 1124.js.LICENSE.txt
--rw-r--r--    1 runner  staff     9684 Dec 20 05:09 1156.js
--rw-r--r--    1 runner  staff      387 Dec 20 05:09 1156.js.LICENSE.txt
--rw-r--r--    1 runner  staff     1142 Dec 20 05:09 1532.js
--rw-r--r--    1 runner  staff      387 Dec 20 05:09 1532.js.LICENSE.txt
--rw-r--r--    1 runner  staff     1851 Dec 20 05:09 1676.js
--rw-r--r--    1 runner  staff      387 Dec 20 05:09 1676.js.LICENSE.txt
--rw-r--r--    1 runner  staff     3946 Dec 20 05:09 1775.js
--rw-r--r--    1 runner  staff      387 Dec 20 05:09 1775.js.LICENSE.txt
--rw-r--r--    1 runner  staff     7427 Dec 20 05:09 1804.js
--rw-r--r--    1 runner  staff      387 Dec 20 05:09 1804.js.LICENSE.txt
--rw-r--r--    1 runner  staff     3172 Dec 20 05:09 1888.js
+drwxr-xr-x  277 runner  staff     8864 Dec 20 05:22 .
+drwxr-xr-x   18 runner  staff      576 Dec 20 05:22 ..
+-rw-r--r--    1 runner  staff     1807 Dec 20 05:22 1084.js
+-rw-r--r--    1 runner  staff      387 Dec 20 05:22 1084.js.LICENSE.txt
+-rw-r--r--    1 runner  staff     3306 Dec 20 05:22 11.js
+-rw-r--r--    1 runner  staff      387 Dec 20 05:22 11.js.LICENSE.txt
+-rw-r--r--    1 runner  staff     2301 Dec 20 05:22 1124.js
+-rw-r--r--    1 runner  staff      387 Dec 20 05:22 1124.js.LICENSE.txt
+-rw-r--r--    1 runner  staff     9684 Dec 20 05:22 1156.js
+-rw-r--r--    1 runner  staff      387 Dec 20 05:22 1156.js.LICENSE.txt
+-rw-r--r--    1 runner  staff     1142 Dec 20 05:22 1532.js
+-rw-r--r--    1 runner  staff      387 Dec 20 05:22 1532.js.LICENSE.txt
+-rw-r--r--    1 runner  staff     1851 Dec 20 05:22 1676.js
+-rw-r--r--    1 runner  staff      387 Dec 20 05:22 1676.js.LICENSE.txt
+-rw-r--r--    1 runner  staff     3946 Dec 20 05:22 1775.js
+-rw-r--r--    1 runner  staff      387 Dec 20 05:22 1775.js.LICENSE.txt
+-rw-r--r--    1 runner  staff     7427 Dec 20 05:22 1804.js
+-rw-r--r--    1 runner  staff      387 Dec 20 05:22 1804.js.LICENSE.txt
+-rw-r--r--    1 runner  staff     3172 Dec 20 05:22 1888.js
 ```
 
 ## logs/07-ios-init.log
@@ -136,10 +136,10 @@ libusbmuxd             2.1.1_1
 ✔︎ Bottle Manifest libimobiledevice-glue (1.3.3)
 ✔︎ Bottle Manifest libtatsu (1.1.1)
 ✔︎ Bottle Manifest libusbmuxd (2.1.1_1)
-✔︎ Bottle libplist (2.8.1)
 ✔︎ Bottle libimobiledevice-glue (1.3.3)
 ✔︎ Bottle libimobiledevice (1.4.0_3)
 ✔︎ Bottle libtatsu (1.1.1)
+✔︎ Bottle libplist (2.8.1)
 ✔︎ Bottle libusbmuxd (2.1.1_1)
 [32m==>[0m [1mReinstalling [32mlibimobiledevice[39m [0m
 [32m==>[0m [1mInstalling dependencies for libimobiledevice:[0m [32mlibplist[39m, [32mlibimobiledevice-glue[39m, [32mlibtatsu[39m and [32mlibusbmuxd[39m[0m
@@ -172,13 +172,54 @@ victory: Project generated successfully!
 
 ## logs/09-tauri-ios-build.log
 ```
-Progress: resolved 1, reused 0, downloaded 0, added 0
-Packages: +2
-++
-Progress: resolved 11, reused 0, downloaded 2, added 2, done
-error: unexpected argument '--no-sign' found
+Prepare packages
 
-Usage: pnpm run undefined ios build [OPTIONS]
+CreateBuildRequest
 
-For more information, try '--help'.
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'astra-editor_iOS' in project 'astra-editor' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x objective-c++ -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/ibtool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/astraeditor-ipa/astraeditor-ipa/work/AstraEditor/desktop/mobile/src-tauri/gen/apple/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: f9aa34630118bbff2a6bc1581bb26a7b
+Build description path: /Users/runner/Library/Developer/Xcode/DerivedData/astra-editor-helxrlqsmahmflhkzqgynpwoznup/Build/Intermediates.noindex/XCBuildData/f9aa34630118bbff2a6bc1581bb26a7b.xcbuilddata
+/Users/runner/work/astraeditor-ipa/astraeditor-ipa/work/AstraEditor/desktop/mobile/src-tauri/gen/apple/astra-editor.xcodeproj: error: Signing for "astra-editor_iOS" requires a development team. Select a development team in the Signing & Capabilities editor. (in target 'astra-editor_iOS' from project 'astra-editor')
+note: Run script build phase 'Build Rust Code' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'astra-editor_iOS' from project 'astra-editor')
+** BUILD FAILED **
+
+
+The following build commands failed:
+	Building workspace astra-editor with scheme astra-editor_iOS and configuration release
+(1 failure)
+command ["xcodebuild"] exited with code 65
+    Error command ["xcodebuild"] exited with code 65
+--- app bundles ---
+--- archives and ipa ---
+```
+
+## logs/10-package.log
+```
+APP=
 ```
