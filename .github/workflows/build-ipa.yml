@@ -117,18 +117,18 @@ jobs:
             grep -n 'CODE_SIGN\|DEVELOPMENT_TEAM\|PROVISIONING' "$PBX" || true
           } | tee "$LOGS/08-pbxproj.log"
 
-      - name: Tauri iOS build (signing disabled via build settings)
+      - name: Tauri iOS build (signing disabled in project)
         working-directory: work/AstraEditor/desktop/mobile
         run: |
           set -o pipefail
           export PATH="$HOME/.cargo/bin:$PATH"
           export CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
-          (pnpm dlx @tauri-apps/cli@2.3.0 ios build 2>&1 || true) | tee "$LOGS/09-tauri-ios-build.log"
+          (pnpm tauri ios build 2>&1 || true) | tee "$LOGS/09-tauri-ios-build.log"
           {
             echo '--- app bundles ---'
-            find src-tauri/gen/apple src-tauri/target -maxdepth 10 -type d -name '*.app' 2>/dev/null || true
+            find src-tauri/gen/apple src-tauri/target "$HOME/Library/Developer/Xcode/DerivedData" -maxdepth 12 -type d -name '*.app' 2>/dev/null || true
             echo '--- archives and ipa ---'
-            find src-tauri/gen/apple src-tauri/target -maxdepth 10 \( -name '*.xcarchive' -o -name '*.ipa' \) 2>/dev/null || true
+            find src-tauri/gen/apple src-tauri/target "$HOME/Library/Developer/Xcode/DerivedData" -maxdepth 12 \( -name '*.xcarchive' -o -name '*.ipa' \) 2>/dev/null || true
           } 2>&1 | tee -a "$LOGS/09-tauri-ios-build.log"
           cp -f src-tauri/gen/apple/astra-editor.xcodeproj/project.pbxproj "$LOGS/project.pbxproj" || true
 
@@ -136,7 +136,7 @@ jobs:
         working-directory: work/AstraEditor/desktop/mobile
         run: |
           set -euxo pipefail
-          APP=$(find src-tauri/gen/apple src-tauri/target -maxdepth 10 -type d -name '*.app' | head -n 1)
+          APP=$(find src-tauri/gen/apple src-tauri/target "$HOME/Library/Developer/Xcode/DerivedData" -maxdepth 12 -type d -name '*.app' | head -n 1)
           echo "APP=$APP" | tee "$LOGS/10-package.log"
           test -n "$APP"
           rm -rf out && mkdir -p out/Payload
