@@ -1,4 +1,4 @@
-# run 15 (macos-26)
+# run 16 (macos-26)
 
 ## logs/00-env.log
 ```
@@ -15,7 +15,7 @@ rustc 1.100.1 (20ddd0171 2026-11-25)
 ## logs/01-packages-clone.log
 ```
 Cloning into '/Users/runner/work/astraeditor-ipa/astraeditor-ipa/work/AstraEditor/AstraEditor'...
-Updating files:  33% (3098/9295)Updating files:  34% (3161/9295)Updating files:  35% (3254/9295)Updating files:  36% (3347/9295)Updating files:  37% (3440/9295)Updating files:  38% (3533/9295)Updating files:  39% (3626/9295)Updating files:  40% (3718/9295)Updating files:  41% (3811/9295)Updating files:  42% (3904/9295)Updating files:  43% (3997/9295)Updating files:  44% (4090/9295)Updating files:  45% (4183/9295)Updating files:  46% (4276/9295)Updating files:  47% (4369/9295)Updating files:  48% (4462/9295)Updating files:  49% (4555/9295)Updating files:  50% (4648/9295)Updating files:  51% (4741/9295)Updating files:  52% (4834/9295)Updating files:  53% (4927/9295)Updating files:  54% (5020/9295)Updating files:  55% (5113/9295)Updating files:  56% (5206/9295)Updating files:  57% (5299/9295)Updating files:  58% (5392/9295)Updating files:  59% (5485/9295)Updating files:  60% (5577/9295)Updating files:  61% (5670/9295)Updating files:  62% (5763/9295)Updating files:  63% (5856/9295)Updating files:  64% (5949/9295)Updating files:  65% (6042/9295)Updating files:  66% (6135/9295)Updating files:  67% (6228/9295)Updating files:  68% (6321/9295)Updating files:  69% (6414/9295)Updating files:  70% (6507/9295)Updating files:  71% (6600/9295)Updating files:  72% (6693/9295)Updating files:  73% (6786/9295)Updating files:  74% (6879/9295)Updating files:  75% (6972/9295)Updating files:  76% (7065/9295)Updating files:  77% (7158/9295)Updating files:  78% (7251/9295)Updating files:  79% (7344/9295)Updating files:  80% (7436/9295)Updating files:  81% (7529/9295)Updating files:  82% (7622/9295)Updating files:  83% (7715/9295)Updating files:  84% (7808/9295)Updating files:  85% (7901/9295)Updating files:  86% (7994/9295)Updating files:  87% (8087/9295)Updating files:  88% (8180/9295)Updating files:  89% (8273/9295)Updating files:  90% (8366/9295)Updating files:  91% (8459/9295)Updating files:  92% (8552/9295)Updating files:  93% (8645/9295)Updating files:  94% (8738/9295)Updating files:  95% (8831/9295)Updating files:  95% (8845/9295)Updating files:  96% (8924/9295)Updating files:  97% (9017/9295)Updating files:  98% (9110/9295)Updating files:  99% (9203/9295)Updating files: 100% (9295/9295)Updating files: 100% (9295/9295), done.
+Updating files:  49% (4636/9295)Updating files:  50% (4648/9295)Updating files:  51% (4741/9295)Updating files:  52% (4834/9295)Updating files:  53% (4927/9295)Updating files:  54% (5020/9295)Updating files:  55% (5113/9295)Updating files:  56% (5206/9295)Updating files:  57% (5299/9295)Updating files:  58% (5392/9295)Updating files:  59% (5485/9295)Updating files:  60% (5577/9295)Updating files:  61% (5670/9295)Updating files:  62% (5763/9295)Updating files:  63% (5856/9295)Updating files:  64% (5949/9295)Updating files:  65% (6042/9295)Updating files:  66% (6135/9295)Updating files:  67% (6228/9295)Updating files:  68% (6321/9295)Updating files:  69% (6414/9295)Updating files:  70% (6507/9295)Updating files:  71% (6600/9295)Updating files:  72% (6693/9295)Updating files:  73% (6786/9295)Updating files:  74% (6879/9295)Updating files:  75% (6972/9295)Updating files:  76% (7065/9295)Updating files:  77% (7158/9295)Updating files:  78% (7251/9295)Updating files:  79% (7344/9295)Updating files:  80% (7436/9295)Updating files:  81% (7529/9295)Updating files:  82% (7622/9295)Updating files:  83% (7715/9295)Updating files:  84% (7808/9295)Updating files:  85% (7901/9295)Updating files:  86% (7994/9295)Updating files:  87% (8087/9295)Updating files:  88% (8180/9295)Updating files:  89% (8273/9295)Updating files:  90% (8366/9295)Updating files:  91% (8459/9295)Updating files:  92% (8552/9295)Updating files:  93% (8645/9295)Updating files:  94% (8738/9295)Updating files:  95% (8831/9295)Updating files:  96% (8924/9295)Updating files:  97% (9017/9295)Updating files:  98% (9110/9295)Updating files:  99% (9203/9295)Updating files: 100% (9295/9295)Updating files: 100% (9295/9295), done.
 ```
 
 ## logs/02-rust.log
@@ -69,7 +69,7 @@ devDependencies:
 + webpack 5.106.2 (5.114.1 is available)
 + webpack-cli 5.1.4 (7.3.3 is available)
 
-Done in 2m 36.5s using pnpm v11.17.0
+Done in 2m 25.9s using pnpm v11.17.0
 ```
 
 ## logs/06-frontend.log
@@ -98,27 +98,27 @@ Entrypoints:
       index.js
 [39m[22m
 
-webpack 5.106.2 compiled with [1m[33m2 warnings[39m[22m in 78684 ms
+webpack 5.106.2 compiled with [1m[33m2 warnings[39m[22m in 63625 ms
 total 37136
-drwxr-xr-x  277 runner  staff     8864 Dec 20 05:30 .
-drwxr-xr-x   18 runner  staff      576 Dec 20 05:30 ..
--rw-r--r--    1 runner  staff     1807 Dec 20 05:30 1084.js
--rw-r--r--    1 runner  staff      387 Dec 20 05:30 1084.js.LICENSE.txt
--rw-r--r--    1 runner  staff     3306 Dec 20 05:30 11.js
--rw-r--r--    1 runner  staff      387 Dec 20 05:30 11.js.LICENSE.txt
--rw-r--r--    1 runner  staff     2301 Dec 20 05:30 1124.js
--rw-r--r--    1 runner  staff      387 Dec 20 05:30 1124.js.LICENSE.txt
--rw-r--r--    1 runner  staff     9684 Dec 20 05:30 1156.js
--rw-r--r--    1 runner  staff      387 Dec 20 05:30 1156.js.LICENSE.txt
--rw-r--r--    1 runner  staff     1142 Dec 20 05:30 1532.js
--rw-r--r--    1 runner  staff      387 Dec 20 05:30 1532.js.LICENSE.txt
--rw-r--r--    1 runner  staff     1851 Dec 20 05:30 1676.js
--rw-r--r--    1 runner  staff      387 Dec 20 05:30 1676.js.LICENSE.txt
--rw-r--r--    1 runner  staff     3946 Dec 20 05:30 1775.js
--rw-r--r--    1 runner  staff      387 Dec 20 05:30 1775.js.LICENSE.txt
--rw-r--r--    1 runner  staff     7427 Dec 20 05:30 1804.js
--rw-r--r--    1 runner  staff      387 Dec 20 05:30 1804.js.LICENSE.txt
--rw-r--r--    1 runner  staff     3172 Dec 20 05:30 1888.js
+drwxr-xr-x  277 runner  staff     8864 Dec 20 05:41 .
+drwxr-xr-x   18 runner  staff      576 Dec 20 05:41 ..
+-rw-r--r--    1 runner  staff     1807 Dec 20 05:41 1084.js
+-rw-r--r--    1 runner  staff      387 Dec 20 05:41 1084.js.LICENSE.txt
+-rw-r--r--    1 runner  staff     3306 Dec 20 05:41 11.js
+-rw-r--r--    1 runner  staff      387 Dec 20 05:41 11.js.LICENSE.txt
+-rw-r--r--    1 runner  staff     2301 Dec 20 05:41 1124.js
+-rw-r--r--    1 runner  staff      387 Dec 20 05:41 1124.js.LICENSE.txt
+-rw-r--r--    1 runner  staff     9684 Dec 20 05:41 1156.js
+-rw-r--r--    1 runner  staff      387 Dec 20 05:41 1156.js.LICENSE.txt
+-rw-r--r--    1 runner  staff     1142 Dec 20 05:41 1532.js
+-rw-r--r--    1 runner  staff      387 Dec 20 05:41 1532.js.LICENSE.txt
+-rw-r--r--    1 runner  staff     1851 Dec 20 05:41 1676.js
+-rw-r--r--    1 runner  staff      387 Dec 20 05:41 1676.js.LICENSE.txt
+-rw-r--r--    1 runner  staff     3946 Dec 20 05:41 1775.js
+-rw-r--r--    1 runner  staff      387 Dec 20 05:41 1775.js.LICENSE.txt
+-rw-r--r--    1 runner  staff     7427 Dec 20 05:41 1804.js
+-rw-r--r--    1 runner  staff      387 Dec 20 05:41 1804.js.LICENSE.txt
+-rw-r--r--    1 runner  staff     3172 Dec 20 05:41 1888.js
 ```
 
 ## logs/07-ios-init.log
@@ -133,14 +133,14 @@ libtatsu               1.1.1
 libusbmuxd             2.1.1_1
 [32m==>[0m [1mFetching downloads for: [32mlibimobiledevice[39m[0m
 ✔︎ Bottle Manifest libplist (2.8.1)
-✔︎ Bottle Manifest libimobiledevice-glue (1.3.3)
 ✔︎ Bottle Manifest libtatsu (1.1.1)
+✔︎ Bottle Manifest libimobiledevice-glue (1.3.3)
 ✔︎ Bottle Manifest libusbmuxd (2.1.1_1)
 ✔︎ Bottle libplist (2.8.1)
-✔︎ Bottle libimobiledevice (1.4.0_3)
 ✔︎ Bottle libimobiledevice-glue (1.3.3)
 ✔︎ Bottle libtatsu (1.1.1)
 ✔︎ Bottle libusbmuxd (2.1.1_1)
+✔︎ Bottle libimobiledevice (1.4.0_3)
 [32m==>[0m [1mReinstalling [32mlibimobiledevice[39m [0m
 [32m==>[0m [1mInstalling dependencies for libimobiledevice:[0m [32mlibplist[39m, [32mlibimobiledevice-glue[39m, [32mlibtatsu[39m and [32mlibusbmuxd[39m[0m
 [32m==>[0m [1mInstalling libimobiledevice dependency: [32mlibplist[39m (2.8.1)[0m
@@ -189,54 +189,55 @@ victory: Project generated successfully!
 
 ## logs/09-tauri-ios-build.log
 ```
-    export _LD_MULTIARCH\=YES
-    export _WRAPPER_CONTENTS_DIR_SHALLOW_BUNDLE_NO\=/Contents
-    export _WRAPPER_PARENT_PATH_SHALLOW_BUNDLE_NO\=/..
-    export _WRAPPER_RESOURCES_DIR_SHALLOW_BUNDLE_NO\=/Resources
-    export __DIAGNOSE_DEPRECATED_ARCHS\=YES
-    export __IS_NOT_MACOS\=YES
-    export __IS_NOT_MACOS_macosx\=NO
-    export __IS_NOT_SIMULATOR\=YES
-    export __IS_NOT_SIMULATOR_simulator\=NO
-    export __ORIGINAL_SDK_DEFINED_LLVM_TARGET_TRIPLE_SYS\=ios
-    export arch\=undefined_arch
-    export variant\=normal
-    /bin/sh -c /Users/runner/Library/Developer/Xcode/DerivedData/astra-editor-helxrlqsmahmflhkzqgynpwoznup/Build/Intermediates.noindex/astra-editor.build/release-iphoneos/astra-editor_iOS.build/Script-7E73DD9B4009A291DB6AA762.sh
-[ERR_PNPM_EXOTIC_SUBDEP] 7 lockfile entries failed verification:
-  @turbowarp/scratch-l10n@3.1001.0 (resolved via git-repository) is not allowed in subdependencies when blockExoticSubdeps is enabled
-  scratch-audio@0.1.0 (resolved via git-repository) is not allowed in subdependencies when blockExoticSubdeps is enabled
-  scratch-blocks@0.1.0 (resolved via git-repository) is not allowed in subdependencies when blockExoticSubdeps is enabled
-  scratch-paint@2.1.61 (resolved via git-repository) is not allowed in subdependencies when blockExoticSubdeps is enabled
-  scratch-parser@0.0.0-development (resolved via git-repository) is not allowed in subdependencies when blockExoticSubdeps is enabled
-  scratch-render@0.1.0 (resolved via git-repository) is not allowed in subdependencies when blockExoticSubdeps is enabled
-  scratch-vm@2.1.46 (resolved via git-repository) is not allowed in subdependencies when blockExoticSubdeps is enabled
+{ platform:iOS Simulator, arch:arm64, id:B162E23C-3E15-4C71-AEEE-BEE2161DE1D6, OS:26.5, name:iPad (A16) }
+{ platform:iOS Simulator, arch:arm64, id:DE5242E5-94C1-421C-8F4B-168FC0B70BB4, OS:26.2, name:iPad Air 11-inch (M3) }
+{ platform:iOS Simulator, arch:arm64, id:71EE1B96-899F-400E-ABEA-5035C295FC70, OS:26.4.1, name:iPad Air 11-inch (M4) }
+{ platform:iOS Simulator, arch:arm64, id:BB674A5A-607E-47FD-9BFA-9830B6BE4534, OS:26.5, name:iPad Air 11-inch (M4) }
+{ platform:iOS Simulator, arch:arm64, id:D2D091E3-4C6B-409F-B568-FF406E5AE898, OS:26.2, name:iPad Air 13-inch (M3) }
+{ platform:iOS Simulator, arch:arm64, id:5B1E02B2-F4CB-4D99-990C-10F6FEE8FA43, OS:26.4.1, name:iPad Air 13-inch (M4) }
+{ platform:iOS Simulator, arch:arm64, id:509F0A29-898E-4AF4-9C04-5331C4B2EE30, OS:26.5, name:iPad Air 13-inch (M4) }
+{ platform:iOS Simulator, arch:arm64, id:2897D55B-D852-4AE1-B583-58719982232E, OS:26.2, name:iPad Pro 11-inch (M5) }
+{ platform:iOS Simulator, arch:arm64, id:411FBA9D-9BF5-44E5-A201-E88DF2BA7C73, OS:26.4.1, name:iPad Pro 11-inch (M5) }
+{ platform:iOS Simulator, arch:arm64, id:E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5, OS:26.5, name:iPad Pro 11-inch (M5) }
+{ platform:iOS Simulator, arch:arm64, id:B7280DEA-8D5A-496C-B84F-F991F229C2BA, OS:26.2, name:iPad Pro 13-inch (M5) }
+{ platform:iOS Simulator, arch:arm64, id:DA68B69B-3108-4305-BDA3-B1FDAE162398, OS:26.4.1, name:iPad Pro 13-inch (M5) }
+{ platform:iOS Simulator, arch:arm64, id:841ABD24-B6C9-421B-A1DA-AF75DFD7C874, OS:26.5, name:iPad Pro 13-inch (M5) }
+{ platform:iOS Simulator, arch:arm64, id:343DA99A-2BE9-4B14-ABDE-71E313ACE11F, OS:26.2, name:iPad mini (A17 Pro) }
+{ platform:iOS Simulator, arch:arm64, id:DF189F80-41F7-43C9-99E1-93BF2AFDA36F, OS:26.4.1, name:iPad mini (A17 Pro) }
+{ platform:iOS Simulator, arch:arm64, id:ED1E37F8-36C5-4898-8ABF-EE702F531759, OS:26.5, name:iPad mini (A17 Pro) }
+{ platform:iOS Simulator, arch:arm64, id:9BCEBB3C-0C28-41F3-AB47-A863C2F4A483, OS:26.2, name:iPhone 16e }
+{ platform:iOS Simulator, arch:arm64, id:8AE78EEB-4FA1-45F8-B224-9DD122CDDA18, OS:26.2, name:iPhone 17 }
+{ platform:iOS Simulator, arch:arm64, id:6A1F4BAF-CA7C-40DC-94DF-F7EC156912F4, OS:26.4.1, name:iPhone 17 }
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:arm64, id:E532DC3C-15C7-4959-93EC-4FB8FC0D4585, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:arm64, id:74815C59-F2D8-41E2-BEEC-1E9FF785356A, OS:26.4.1, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:arm64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:arm64, id:FE35E0E6-E9D0-43D9-B622-8DC82794E7D8, OS:26.2, name:iPhone 17 Pro Max }
+{ platform:iOS Simulator, arch:arm64, id:20185151-E8A6-4B57-9FE6-C348195A2EB0, OS:26.4.1, name:iPhone 17 Pro Max }
+{ platform:iOS Simulator, arch:arm64, id:5BE88E82-DDE6-4997-8300-42700B0FD914, OS:26.5, name:iPhone 17 Pro Max }
+{ platform:iOS Simulator, arch:arm64, id:0CB5E252-4DEF-4257-B57F-E18389ADE198, OS:26.4.1, name:iPhone 17e }
+{ platform:iOS Simulator, arch:arm64, id:A1A70056-8531-4E08-904B-B405ED12AC34, OS:26.5, name:iPhone 17e }
+{ platform:iOS Simulator, arch:arm64, id:16682C28-2453-4BAF-9691-5EC066D0EB9D, OS:26.2, name:iPhone Air }
+{ platform:iOS Simulator, arch:arm64, id:789839E7-CB1D-4DDE-8701-96FD8F0F6E4D, OS:26.4.1, name:iPhone Air }
+{ platform:iOS Simulator, arch:arm64, id:6021438A-F2FE-4FAB-8823-F0743BA54C91, OS:26.5, name:iPhone Air }
+        Info connection; remote_addr=127.0.0.1:49297 conn_id=1
+2026-12-20 05:46:52.748 xcodebuild[29530:85075] [MT] IDEDistribution: -[IDEDistributionLogging _createLoggingBundleAtPath:]: Created bundle at path "/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/astra-editor_iOS_2026-12-20_05-46-52.718.xcdistributionlogs".
+error: exportArchive No Team Found in Archive
 
-The lockfile contains entries that the active policies reject. This can mean the lockfile is stale, or that someone committed a lockfile that bypassed the policy locally — inspect recent changes to pnpm-lock.yaml before trusting it. If the changes look expected, run "pnpm clean --lockfile" and then "pnpm install" to rebuild from a fresh resolution. If the fresh resolution still fails and you trust the affected packages, relax the policy that flagged them.
-[WARN] The install that runs before scripts failed, so your node_modules may be out of sync with your lockfile. Set "verifyDepsBeforeRun: false" to skip this install.
-$ tauri ios xcode-script -v --platform iOS --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --framework-search-paths '/Users/runner/Library/Developer/Xcode/DerivedData/astra-editor-helxrlqsmahmflhkzqgynpwoznup/Build/Products/release-iphoneos  "."' --header-search-paths '/Users/runner/Library/Developer/Xcode/DerivedData/astra-editor-helxrlqsmahmflhkzqgynpwoznup/Build/Products/release-iphoneos/include ' --gcc-preprocessor-definitions '' --configuration release arm64
+** EXPORT FAILED **
 
-thread '<unnamed>' (41345) panicked at crates/tauri-cli/src/mobile/mod.rs:403:6:
-failed to read CLI options: Context("failed to request options", ParseError(Error("invalid type: null, expected a sequence", line: 0, column: 0)))
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-sh: line 1: 13889 Abort trap: 6           tauri ios xcode-script -v --platform iOS --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --framework-search-paths '/Users/runner/Library/Developer/Xcode/DerivedData/astra-editor-helxrlqsmahmflhkzqgynpwoznup/Build/Products/release-iphoneos  "."' --header-search-paths '/Users/runner/Library/Developer/Xcode/DerivedData/astra-editor-helxrlqsmahmflhkzqgynpwoznup/Build/Products/release-iphoneos/include ' --gcc-preprocessor-definitions '' --configuration release arm64
-[ELIFECYCLE] Command failed with exit code 134.
-Command PhaseScriptExecution failed with a nonzero exit code
-
-note: Run script build phase 'Build Rust Code' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'astra-editor_iOS' from project 'astra-editor')
-** BUILD FAILED **
-
-
-The following build commands failed:
-	PhaseScriptExecution Build\ Rust\ Code /Users/runner/Library/Developer/Xcode/DerivedData/astra-editor-helxrlqsmahmflhkzqgynpwoznup/Build/Intermediates.noindex/astra-editor.build/release-iphoneos/astra-editor_iOS.build/Script-7E73DD9B4009A291DB6AA762.sh (in target 'astra-editor_iOS' from project 'astra-editor')
-	Building workspace astra-editor with scheme astra-editor_iOS and configuration release
-(2 failures)
-command ["xcodebuild"] exited with code 65
-    Error command ["xcodebuild"] exited with code 65
+failed to export iOS app: command ["xcodebuild"] exited with code 70
+       Error failed to export iOS app: command ["xcodebuild"] exited with code 70
+[ELIFECYCLE] Command failed with exit code 1.
 --- app bundles ---
+src-tauri/gen/apple/build/astra-editor_iOS.xcarchive/Products/Applications/AstraEditor.app
+/Users/runner/Library/Developer/Xcode/DerivedData/astra-editor-helxrlqsmahmflhkzqgynpwoznup/Build/Products/release-iphoneos/AstraEditor.app
 --- archives and ipa ---
+src-tauri/gen/apple/build/astra-editor_iOS.xcarchive
 ```
 
 ## logs/10-package.log
 ```
-APP=
+APP=src-tauri/gen/apple/build/astra-editor_iOS.xcarchive/Products/Applications/AstraEditor.app
+-rw-r--r--  1 runner  staff   8.4M Dec 20 05:46 AstraEditor.ipa
 ```
