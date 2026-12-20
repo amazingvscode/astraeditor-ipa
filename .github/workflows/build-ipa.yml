@@ -32,7 +32,6 @@ jobs:
             sw_vers
             xcodebuild -version || true
             xcode-select -p || true
-            pod --version || true
             node -v || true
             rustc -V || true
           } 2>&1 | tee "$LOGS/00-env.log"
@@ -44,11 +43,10 @@ jobs:
           submodules: recursive
           path: work/AstraEditor/desktop
 
-      - name: Clone packages monorepo (scratch-gui / vm / blocks / render / paint / l10n / audio)
+      - name: Clone packages monorepo
         run: |
           set -o pipefail
           git clone --depth 1 https://github.com/AstraEditor/AstraEditor.git "$ROOT/AstraEditor/AstraEditor" 2>&1 | tee "$LOGS/01-packages-clone.log"
-          ls "$ROOT/AstraEditor/AstraEditor/packages" 2>&1 | tee -a "$LOGS/01-packages-clone.log"
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -78,7 +76,6 @@ jobs:
           GEN="$ROOT/AstraEditor/AstraEditor/packages/scratch-gui/src/generated"
           mkdir -p "$GEN"
           printf "module.exports = '';\n" > "$GEN/microbit-hex-url.cjs"
-          cat "$GEN/microbit-hex-url.cjs"
 
       - name: Patch mobile webpack config
         run: |
@@ -92,7 +89,7 @@ jobs:
         run: |
           set -o pipefail
           NODE_OPTIONS=--max-old-space-size=6144 npx cross-env NODE_ENV=production webpack --config webpack.config.cjs 2>&1 | tee "$LOGS/06-frontend.log"
-          ls -la dist | head -n 40 | tee -a "$LOGS/06-frontend.log"
+          ls -la dist | head -n 20 | tee -a "$LOGS/06-frontend.log"
 
       - name: Tauri iOS init
         working-directory: work/AstraEditor/desktop/mobile
@@ -100,42 +97,31 @@ jobs:
           set -o pipefail
           (pnpm tauri ios init --ci 2>&1 || pnpm tauri ios init 2>&1) | tee "$LOGS/07-ios-init.log"
 
-      - name: xcodebuild archive (unsigned)
-        working-directory: work/AstraEditor/desktop/mobile/src-tauri/gen/apple
+      - name: Tauri iOS build (unsigned)
+        working-directory: work/AstraEditor/desktop/mobile
         run: |
           set -o pipefail
           export PATH="$HOME/.cargo/bin:$PATH"
-          # tauri's Xcode "Build Rust Code" phase reads a dev-server addr file; a CI box has none.
-          # Writing it lets the script phase continue with a normal release cargo build.
-          printf 'http://localhost:1949/' > "$TMPDIR/astras.astra-editor.app-server-addr" || true
-          PROJECT=$(ls -d *.xcodeproj | head -n 1)
-          echo "PROJECT=$PROJECT" | tee "$LOGS/09-xcodebuild.log"
-          xcodebuild -list -project "$PROJECT" 2>&1 | tee -a "$LOGS/09-xcodebuild.log" || true
-          SCHEME=$(xcodebuild -list -project "$PROJECT" 2>/dev/null | sed -n '/Schemes:/,$p' | sed -n '2p' | tr -d ' \t')
-          echo "SCHEME=$SCHEME" | tee -a "$LOGS/09-xcodebuild.log"
-          test -n "$SCHEME"
-          xcodebuild \
-            -project "$PROJECT" \
-            -scheme "$SCHEME" \
-            -configuration release \
-            -sdk iphoneos \
-            -destination 'generic/platform=iOS' \
-            -archivePath build/AstraEditor.xcarchive \
-            ENABLE_USER_SCRIPT_SANDBOXING=NO \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            archive 2>&1 | tee -a "$LOGS/09-xcodebuild.log"
+          pnpm dlx @tauri-apps/cli@2.3.0 ios build --no-sign 2>&1 | tee "$LOGS/09-tauri-ios-build.log"
+          {
+            echo '--- app bundles ---'
+            find src-tauri/gen/apple -maxdepth 8 -type d -name '*.app' || true
+            echo '--- ipa files ---'
+            find src-tauri/gen/apple -maxdepth 8 -name '*.ipa' || true
+          } 2>&1 | tee -a "$LOGS/09-tauri-ios-build.log"
 
       - name: Package unsigned IPA
-        working-directory: work/AstraEditor/desktop/mobile/src-tauri/gen/apple
+        working-directory: work/AstraEditor/desktop/mobile
         run: |
           set -euxo pipefail
-          APP=$(find build -maxdepth 6 -type d -name '*.app' | head -n 1)
+          APP=$(find src-tauri/gen/apple -maxdepth 8 -type d -name '*.app' | head -n 1)
           echo "APP=$APP" | tee "$LOGS/10-package.log"
           test -n "$APP"
           rm -rf out && mkdir -p out/Payload
           cp -R "$APP" out/Payload/
           cd out && zip -qry AstraEditor.ipa Payload
           ls -lh AstraEditor.ipa | tee -a "$LOGS/10-package.log"
+          cp AstraEditor.ipa ../AstraEditor.ipa
 
       - name: Publish IPA
         if: always()
@@ -145,14 +131,26 @@ jobs:
           name: AstraEditor unsigned IPA
           fail_on_unmatched_files: false
           files: |
-            work/AstraEditor/desktop/mobile/src-tauri/gen/apple/out/AstraEditor.ipa
+            work/AstraEditor/desktop/mobile/AstraEditor.ipa
 
-      - name: Publish build logs
+      - name: Record run summary in repo
         if: always()
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: logs-${{ matrix.os }}-r${{ github.run_number }}
-          name: Build logs (${{ matrix.os }} run ${{ github.run_number }})
-          fail_on_unmatched_files: false
-          files: |
-            logs/*.log
+        continue-on-error: true
+        run: |
+          mkdir -p docs
+          {
+            echo "# run ${{ github.run_number }} (${{ matrix.os }})"
+            for f in logs/*.log; do
+              echo
+              echo "## $f"
+              echo '```'
+              tail -n 45 "$f" 2>/dev/null || true
+              echo '```'
+            done
+          } > "docs/last-run-${{ matrix.os }}.md"
+          git config user.name "gh-actions"
+          git config user.email "gh-actions@users.noreply.github.com"
+          git add docs
+          git commit -m "ci: run ${{ github.run_number }} summary (${{ matrix.os }})" || true
+          git pull --rebase --autostash || true
+          git push origin HEAD:main || true
