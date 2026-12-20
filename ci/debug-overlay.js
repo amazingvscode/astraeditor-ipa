@@ -1,6 +1,6 @@
 // On-screen diagnostic overlay for the iOS build.
-// Prints runtime errors, origin, storage and WebGL status into a fixed
-// black panel at the bottom of the screen, so a screenshot tells us what broke.
+// Prints runtime errors, origin, storage, WebGL status, network requests and
+// project-state transitions onto a fixed panel at the bottom of the screen.
 const box = document.createElement('pre');
 box.id = '__dbg';
 box.style.cssText = [
@@ -55,6 +55,7 @@ console.warn = function () {
     nativeWarn.apply(null, arguments);
 };
 
+// ---- environment ----
 push('BOOT', 'origin=' + location.origin + ' proto=' + location.protocol + ' path=' + location.pathname);
 push('UA', navigator.userAgent.slice(0, 70));
 
@@ -79,3 +80,71 @@ try {
 } catch (e) {
     push('IDB', 'FAIL');
 }
+
+push('SC', 'secureContext=' + window.isSecureContext + ' baseURI=' + document.baseURI);
+
+// ---- network ----
+if (window.fetch) {
+    const nativeFetch = window.fetch;
+    window.fetch = function (input, init) {
+        const url = (typeof input === 'string') ? input : (input && input.url) || String(input);
+        const shortUrl = url.slice(0, 100);
+        const started = Date.now();
+        push('FETCH', '> ' + shortUrl);
+        return nativeFetch.apply(this, arguments).then(function (res) {
+            push('FETCH', '< ' + res.status + ' ' + (Date.now() - started) + 'ms ' + url.slice(0, 70));
+            return res;
+        }, function (err) {
+            push('FETCH', 'X ' + ((err && err.message) || err) + ' ' + url.slice(0, 70));
+            throw err;
+        });
+    };
+}
+
+if (window.XMLHttpRequest) {
+    const XHR = window.XMLHttpRequest;
+    const proto = XHR.prototype;
+    const nativeOpen = proto.open;
+    const nativeSend = proto.send;
+    proto.open = function (method, url) {
+        this.__dbgUrl = String(url).slice(0, 100);
+        push('XHR', '> ' + method + ' ' + this.__dbgUrl);
+        return nativeOpen.apply(this, arguments);
+    };
+    proto.send = function () {
+        const xhr = this;
+        try {
+            xhr.addEventListener('loadend', function () {
+                push('XHR', '< ' + xhr.status + ' ' + (xhr.__dbgUrl || ''));
+            });
+        } catch (e) { /* ignore */ }
+        return nativeSend.apply(this, arguments);
+    };
+}
+
+// ---- what the UI currently says ----
+let lastText = '';
+setInterval(function () {
+    try {
+        const wasVisible = box.style.display;
+        box.style.display = 'none';
+        const text = (document.body ? document.body.innerText : '').replace(/\s+/g, ' ').trim();
+        box.style.display = wasVisible;
+        const head = text.slice(0, 150);
+        if (head && head !== lastText) {
+            lastText = head;
+            push('UI', head);
+        }
+    } catch (e) { /* ignore */ }
+}, 5000);
+
+// ---- resources that failed to load ----
+setTimeout(function () {
+    try {
+        const bad = performance.getEntriesByType('resource')
+            .filter(function (r) { return r.transferSize === 0 && r.decodedBodySize === 0; })
+            .slice(0, 6)
+            .map(function (r) { return r.name.split('/').pop(); });
+        if (bad.length) push('RES?', bad.join(', '));
+    } catch (e) { /* ignore */ }
+}, 6000);
