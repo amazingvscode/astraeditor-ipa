@@ -16,10 +16,11 @@ jobs:
       matrix:
         os: [macos-26, macos-15]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 120
+    timeout-minutes: 150
     env:
       CI: "true"
       LOGS: ${{ github.workspace }}/logs
+      ROOT: ${{ github.workspace }}/work
     steps:
       - name: Toolchain snapshot
         run: |
@@ -30,21 +31,26 @@ jobs:
             xcode-select -p || true
             pod --version || true
             node -v || true
-            pnpm -v || true
             rustc -V || true
           } 2>&1 | tee "$LOGS/00-env.log"
 
-      - name: Checkout AstraEditor/desktop (+ mobile submodule)
+      - name: Checkout desktop (+ mobile submodule)
         uses: actions/checkout@v4
         with:
           repository: AstraEditor/desktop
           submodules: recursive
-          path: AstraEditor/desktop
-            
+          path: work/AstraEditor/desktop
+
+      - name: Clone packages monorepo (scratch-gui / vm / blocks / render / paint / l10n / audio)
+        run: |
+          set -o pipefail
+          git clone --depth 1 https://github.com/AstraEditor/AstraEditor.git "$ROOT/AstraEditor/AstraEditor" 2>&1 | tee "$LOGS/01-packages-clone.log"
+          ls "$ROOT/AstraEditor/AstraEditor/packages" 2>&1 | tee -a "$LOGS/01-packages-clone.log"
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 10
+          version: 11
           run_install: false
 
       - name: Setup Node 22
@@ -55,34 +61,34 @@ jobs:
       - name: Add Rust iOS targets
         run: |
           set -o pipefail
-          rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios 2>&1 | tee "$LOGS/01-rust.log"
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios 2>&1 | tee "$LOGS/02-rust.log"
 
-      - name: pnpm install (desktop workspace, includes mobile)
-        working-directory: AstraEditor/desktop
+      - name: pnpm install (desktop workspace + packages)
+        working-directory: work/AstraEditor/desktop
         run: |
           set -o pipefail
-          pnpm install --no-frozen-lockfile 2>&1 | tee "$LOGS/02-pnpm-install.log"
+          pnpm install --no-frozen-lockfile 2>&1 | tee "$LOGS/03-pnpm-install.log"
 
       - name: Build mobile frontend
-        working-directory: AstraEditor/desktop/mobile
+        working-directory: work/AstraEditor/desktop/mobile
         run: |
           set -o pipefail
-          pnpm build 2>&1 | tee "$LOGS/03-frontend.log"
+          pnpm build 2>&1 | tee "$LOGS/04-frontend.log"
 
       - name: Tauri iOS init
-        working-directory: AstraEditor/desktop/mobile
+        working-directory: work/AstraEditor/desktop/mobile
         run: |
           set -o pipefail
-          (pnpm tauri ios init --ci 2>&1 || pnpm tauri ios init 2>&1) | tee "$LOGS/04-ios-init.log"
-          ls -la src-tauri/gen 2>&1 | tee -a "$LOGS/04-ios-init.log" || true
-          ls -la src-tauri/gen/apple 2>&1 | tee -a "$LOGS/04-ios-init.log" || true
+          (pnpm tauri ios init --ci 2>&1 || pnpm tauri ios init 2>&1) | tee "$LOGS/05-ios-init.log"
+          ls -la src-tauri/gen 2>&1 | tee -a "$LOGS/05-ios-init.log" || true
+          ls -la src-tauri/gen/apple 2>&1 | tee -a "$LOGS/05-ios-init.log" || true
 
       - name: xcodebuild archive (unsigned)
-        working-directory: AstraEditor/desktop/mobile/src-tauri/gen/apple
+        working-directory: work/AstraEditor/desktop/mobile/src-tauri/gen/apple
         run: |
           set -o pipefail
-          ls -la 2>&1 | tee "$LOGS/05-apple-dir.log"
-          xcodebuild -list -workspace AstraEditor.xcworkspace 2>&1 | tee -a "$LOGS/05-apple-dir.log" || true
+          ls -la 2>&1 | tee "$LOGS/06-apple-dir.log"
+          xcodebuild -list -workspace AstraEditor.xcworkspace 2>&1 | tee -a "$LOGS/06-apple-dir.log" || true
           xcodebuild \
             -workspace AstraEditor.xcworkspace \
             -scheme AstraEditor \
@@ -91,19 +97,19 @@ jobs:
             -destination 'generic/platform=iOS' \
             -archivePath build/AstraEditor.xcarchive \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            archive 2>&1 | tee "$LOGS/06-xcodebuild.log"
+            archive 2>&1 | tee "$LOGS/07-xcodebuild.log"
 
       - name: Package unsigned IPA
-        working-directory: AstraEditor/desktop/mobile/src-tauri/gen/apple
+        working-directory: work/AstraEditor/desktop/mobile/src-tauri/gen/apple
         run: |
           set -euxo pipefail
           APP=$(find build -maxdepth 5 -type d -name '*.app' | head -n 1)
-          echo "APP=$APP" | tee "$LOGS/07-package.log"
+          echo "APP=$APP" | tee "$LOGS/08-package.log"
           test -n "$APP"
           rm -rf out && mkdir -p out/Payload
           cp -R "$APP" out/Payload/
           cd out && zip -qry AstraEditor.ipa Payload
-          ls -lh AstraEditor.ipa | tee -a "$LOGS/07-package.log"
+          ls -lh AstraEditor.ipa | tee -a "$LOGS/08-package.log"
 
       - name: Publish IPA + logs to release
         if: always()
@@ -113,5 +119,5 @@ jobs:
           name: AstraEditor IPA build (${{ matrix.os }})
           fail_on_unmatched_files: false
           files: |
-            AstraEditor/desktop/mobile/src-tauri/gen/apple/out/AstraEditor.ipa
+            work/AstraEditor/desktop/mobile/src-tauri/gen/apple/out/AstraEditor.ipa
             logs/*.log
