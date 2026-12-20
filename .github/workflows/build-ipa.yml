@@ -72,38 +72,53 @@ jobs:
           set -o pipefail
           pnpm install --no-frozen-lockfile 2>&1 | tee "$LOGS/03-pnpm-install.log"
 
+      - name: Stub scratch-gui build-time generated files
+        run: |
+          set -euxo pipefail
+          GEN="$ROOT/AstraEditor/AstraEditor/packages/scratch-gui/src/generated"
+          mkdir -p "$GEN"
+          printf "module.exports = '';\n" > "$GEN/microbit-hex-url.cjs"
+          cat "$GEN/microbit-hex-url.cjs"
+          {
+            echo '--- mobile webpack deps ---'
+            ls "$ROOT/AstraEditor/desktop/mobile/node_modules" | head -n 40 || true
+            echo '--- hoisted deps of interest ---'
+            for p in process events path-browserify stream-browserify util buffer js-md5 regenerator-runtime scratch-gui scratch-blocks; do
+              if [ -e "$ROOT/AstraEditor/desktop/node_modules/$p" ]; then echo "OK  $p"; else echo "MISS $p"; fi
+            done
+          } 2>&1 | tee "$LOGS/04-deps.log"
+
       - name: Patch mobile webpack config (fonts / hoisted pkg paths / concatenation)
         run: |
           set -euxo pipefail
           TARGET="$ROOT/AstraEditor/desktop/mobile/webpack.config.cjs"
           cp -f ci/mobile.webpack.config.cjs "$TARGET"
           node --check "$TARGET"
-          grep -n 'concatenateModules' "$TARGET" | tee "$LOGS/04-patch.log"
-          grep -n 'ttf' "$TARGET" | tee -a "$LOGS/04-patch.log"
-          grep -n 'scratchBlocksDir' "$TARGET" | tee -a "$LOGS/04-patch.log"
+          grep -n 'concatenateModules' "$TARGET" | tee "$LOGS/05-patch.log"
+          grep -n 'moduleDirs' "$TARGET" | tee -a "$LOGS/05-patch.log"
 
       - name: Build mobile frontend
         working-directory: work/AstraEditor/desktop/mobile
         run: |
           set -o pipefail
-          node -e "const c=require('./webpack.config.cjs'); if(!c.optimization || c.optimization.concatenateModules!==false) { console.error('config on disk is NOT patched'); process.exit(1);} console.log('building with patched config', c.module.rules.length, 'rules')" | tee "$LOGS/05-frontend.log"
-          NODE_OPTIONS=--max-old-space-size=6144 npx cross-env NODE_ENV=production webpack --config webpack.config.cjs 2>&1 | tee -a "$LOGS/05-frontend.log"
-          ls -la dist | head -n 40 | tee -a "$LOGS/05-frontend.log"
+          node -e "const c=require('./webpack.config.cjs'); if(!c.optimization || c.optimization.concatenateModules!==false) { console.error('config on disk is NOT patched'); process.exit(1);} console.log('building with patched config', c.module.rules.length, 'rules', JSON.stringify(c.resolve.modules))" | tee "$LOGS/06-frontend.log"
+          NODE_OPTIONS=--max-old-space-size=6144 npx cross-env NODE_ENV=production webpack --config webpack.config.cjs 2>&1 | tee -a "$LOGS/06-frontend.log"
+          ls -la dist | head -n 40 | tee -a "$LOGS/06-frontend.log"
 
       - name: Tauri iOS init
         working-directory: work/AstraEditor/desktop/mobile
         run: |
           set -o pipefail
-          (pnpm tauri ios init --ci 2>&1 || pnpm tauri ios init 2>&1) | tee "$LOGS/06-ios-init.log"
-          ls -la src-tauri/gen 2>&1 | tee -a "$LOGS/06-ios-init.log" || true
-          ls -la src-tauri/gen/apple 2>&1 | tee -a "$LOGS/06-ios-init.log" || true
+          (pnpm tauri ios init --ci 2>&1 || pnpm tauri ios init 2>&1) | tee "$LOGS/07-ios-init.log"
+          ls -la src-tauri/gen 2>&1 | tee -a "$LOGS/07-ios-init.log" || true
+          ls -la src-tauri/gen/apple 2>&1 | tee -a "$LOGS/07-ios-init.log" || true
 
       - name: xcodebuild archive (unsigned)
         working-directory: work/AstraEditor/desktop/mobile/src-tauri/gen/apple
         run: |
           set -o pipefail
-          ls -la 2>&1 | tee "$LOGS/07-apple-dir.log"
-          xcodebuild -list -workspace AstraEditor.xcworkspace 2>&1 | tee -a "$LOGS/07-apple-dir.log" || true
+          ls -la 2>&1 | tee "$LOGS/08-apple-dir.log"
+          xcodebuild -list -workspace AstraEditor.xcworkspace 2>&1 | tee -a "$LOGS/08-apple-dir.log" || true
           xcodebuild \
             -workspace AstraEditor.xcworkspace \
             -scheme AstraEditor \
@@ -112,19 +127,19 @@ jobs:
             -destination 'generic/platform=iOS' \
             -archivePath build/AstraEditor.xcarchive \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            archive 2>&1 | tee "$LOGS/08-xcodebuild.log"
+            archive 2>&1 | tee "$LOGS/09-xcodebuild.log"
 
       - name: Package unsigned IPA
         working-directory: work/AstraEditor/desktop/mobile/src-tauri/gen/apple
         run: |
           set -euxo pipefail
           APP=$(find build -maxdepth 5 -type d -name '*.app' | head -n 1)
-          echo "APP=$APP" | tee "$LOGS/09-package.log"
+          echo "APP=$APP" | tee "$LOGS/10-package.log"
           test -n "$APP"
           rm -rf out && mkdir -p out/Payload
           cp -R "$APP" out/Payload/
           cd out && zip -qry AstraEditor.ipa Payload
-          ls -lh AstraEditor.ipa | tee -a "$LOGS/09-package.log"
+          ls -lh AstraEditor.ipa | tee -a "$LOGS/10-package.log"
 
       - name: Publish IPA
         if: always()
