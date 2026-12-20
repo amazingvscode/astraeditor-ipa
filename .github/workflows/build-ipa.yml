@@ -100,30 +100,25 @@ jobs:
           set -o pipefail
           (pnpm tauri ios init --ci 2>&1 || pnpm tauri ios init 2>&1) | tee "$LOGS/07-ios-init.log"
 
-      - name: pod install
-        working-directory: work/AstraEditor/desktop/mobile/src-tauri/gen/apple
-        run: |
-          set -o pipefail
-          pod install 2>&1 | tee "$LOGS/08-pod-install.log"
-          ls -la 2>&1 | tee -a "$LOGS/08-pod-install.log"
-
       - name: xcodebuild archive (unsigned)
         working-directory: work/AstraEditor/desktop/mobile/src-tauri/gen/apple
         run: |
           set -o pipefail
-          WORKSPACE=$(ls -d *.xcworkspace | head -n 1)
-          echo "WORKSPACE=$WORKSPACE" | tee "$LOGS/09-xcodebuild.log"
-          xcodebuild -list -workspace "$WORKSPACE" 2>&1 | tee -a "$LOGS/09-xcodebuild.log" || true
-          SCHEME=$(xcodebuild -list -workspace "$WORKSPACE" 2>/dev/null | sed -n '/Schemes:/,$p' | sed -n '2p' | tr -d ' \t')
+          export PATH="$HOME/.cargo/bin:$PATH"
+          PROJECT=$(ls -d *.xcodeproj | head -n 1)
+          echo "PROJECT=$PROJECT" | tee "$LOGS/09-xcodebuild.log"
+          xcodebuild -list -project "$PROJECT" 2>&1 | tee -a "$LOGS/09-xcodebuild.log" || true
+          SCHEME=$(xcodebuild -list -project "$PROJECT" 2>/dev/null | sed -n '/Schemes:/,$p' | sed -n '2p' | tr -d ' \t')
           echo "SCHEME=$SCHEME" | tee -a "$LOGS/09-xcodebuild.log"
           test -n "$SCHEME"
           xcodebuild \
-            -workspace "$WORKSPACE" \
+            -project "$PROJECT" \
             -scheme "$SCHEME" \
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -archivePath build/AstraEditor.xcarchive \
+            ENABLE_USER_SCRIPT_SANDBOXING=NO \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             archive 2>&1 | tee -a "$LOGS/09-xcodebuild.log"
 
