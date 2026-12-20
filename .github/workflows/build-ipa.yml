@@ -105,6 +105,9 @@ jobs:
         run: |
           set -o pipefail
           export PATH="$HOME/.cargo/bin:$PATH"
+          # tauri's Xcode "Build Rust Code" phase reads a dev-server addr file; a CI box has none.
+          # Writing it lets the script phase continue with a normal release cargo build.
+          printf 'http://localhost:1949/' > "$TMPDIR/astras.astra-editor.app-server-addr" || true
           PROJECT=$(ls -d *.xcodeproj | head -n 1)
           echo "PROJECT=$PROJECT" | tee "$LOGS/09-xcodebuild.log"
           xcodebuild -list -project "$PROJECT" 2>&1 | tee -a "$LOGS/09-xcodebuild.log" || true
