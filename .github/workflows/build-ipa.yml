@@ -79,30 +79,19 @@ jobs:
           mkdir -p "$GEN"
           printf "module.exports = '';\n" > "$GEN/microbit-hex-url.cjs"
           cat "$GEN/microbit-hex-url.cjs"
-          {
-            echo '--- mobile webpack deps ---'
-            ls "$ROOT/AstraEditor/desktop/mobile/node_modules" | head -n 40 || true
-            echo '--- hoisted deps of interest ---'
-            for p in process events path-browserify stream-browserify util buffer js-md5 regenerator-runtime scratch-gui scratch-blocks; do
-              if [ -e "$ROOT/AstraEditor/desktop/node_modules/$p" ]; then echo "OK  $p"; else echo "MISS $p"; fi
-            done
-          } 2>&1 | tee "$LOGS/04-deps.log"
 
-      - name: Patch mobile webpack config (fonts / hoisted pkg paths / concatenation)
+      - name: Patch mobile webpack config
         run: |
           set -euxo pipefail
           TARGET="$ROOT/AstraEditor/desktop/mobile/webpack.config.cjs"
           cp -f ci/mobile.webpack.config.cjs "$TARGET"
           node --check "$TARGET"
-          grep -n 'concatenateModules' "$TARGET" | tee "$LOGS/05-patch.log"
-          grep -n 'moduleDirs' "$TARGET" | tee -a "$LOGS/05-patch.log"
 
       - name: Build mobile frontend
         working-directory: work/AstraEditor/desktop/mobile
         run: |
           set -o pipefail
-          node -e "const c=require('./webpack.config.cjs'); if(!c.optimization || c.optimization.concatenateModules!==false) { console.error('config on disk is NOT patched'); process.exit(1);} console.log('building with patched config', c.module.rules.length, 'rules', JSON.stringify(c.resolve.modules))" | tee "$LOGS/06-frontend.log"
-          NODE_OPTIONS=--max-old-space-size=6144 npx cross-env NODE_ENV=production webpack --config webpack.config.cjs 2>&1 | tee -a "$LOGS/06-frontend.log"
+          NODE_OPTIONS=--max-old-space-size=6144 npx cross-env NODE_ENV=production webpack --config webpack.config.cjs 2>&1 | tee "$LOGS/06-frontend.log"
           ls -la dist | head -n 40 | tee -a "$LOGS/06-frontend.log"
 
       - name: Tauri iOS init
@@ -110,30 +99,39 @@ jobs:
         run: |
           set -o pipefail
           (pnpm tauri ios init --ci 2>&1 || pnpm tauri ios init 2>&1) | tee "$LOGS/07-ios-init.log"
-          ls -la src-tauri/gen 2>&1 | tee -a "$LOGS/07-ios-init.log" || true
-          ls -la src-tauri/gen/apple 2>&1 | tee -a "$LOGS/07-ios-init.log" || true
+
+      - name: pod install
+        working-directory: work/AstraEditor/desktop/mobile/src-tauri/gen/apple
+        run: |
+          set -o pipefail
+          pod install 2>&1 | tee "$LOGS/08-pod-install.log"
+          ls -la 2>&1 | tee -a "$LOGS/08-pod-install.log"
 
       - name: xcodebuild archive (unsigned)
         working-directory: work/AstraEditor/desktop/mobile/src-tauri/gen/apple
         run: |
           set -o pipefail
-          ls -la 2>&1 | tee "$LOGS/08-apple-dir.log"
-          xcodebuild -list -workspace AstraEditor.xcworkspace 2>&1 | tee -a "$LOGS/08-apple-dir.log" || true
+          WORKSPACE=$(ls -d *.xcworkspace | head -n 1)
+          echo "WORKSPACE=$WORKSPACE" | tee "$LOGS/09-xcodebuild.log"
+          xcodebuild -list -workspace "$WORKSPACE" 2>&1 | tee -a "$LOGS/09-xcodebuild.log" || true
+          SCHEME=$(xcodebuild -list -workspace "$WORKSPACE" 2>/dev/null | sed -n '/Schemes:/,$p' | sed -n '2p' | tr -d ' \t')
+          echo "SCHEME=$SCHEME" | tee -a "$LOGS/09-xcodebuild.log"
+          test -n "$SCHEME"
           xcodebuild \
-            -workspace AstraEditor.xcworkspace \
-            -scheme AstraEditor \
+            -workspace "$WORKSPACE" \
+            -scheme "$SCHEME" \
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -archivePath build/AstraEditor.xcarchive \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            archive 2>&1 | tee "$LOGS/09-xcodebuild.log"
+            archive 2>&1 | tee -a "$LOGS/09-xcodebuild.log"
 
       - name: Package unsigned IPA
         working-directory: work/AstraEditor/desktop/mobile/src-tauri/gen/apple
         run: |
           set -euxo pipefail
-          APP=$(find build -maxdepth 5 -type d -name '*.app' | head -n 1)
+          APP=$(find build -maxdepth 6 -type d -name '*.app' | head -n 1)
           echo "APP=$APP" | tee "$LOGS/10-package.log"
           test -n "$APP"
           rm -rf out && mkdir -p out/Payload
