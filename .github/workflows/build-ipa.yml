@@ -103,39 +103,7 @@ jobs:
         run: |
           set -euxo pipefail
           SRC="$ROOT/AstraEditor/desktop/mobile/src"
-          cat > "$SRC/debug-overlay.js" <<'JSEOF'
-const box = document.createElement('pre');
-box.id = '__dbg';
-box.style.cssText = 'position:fixed;left:0;bottom:0;right:0;max-height:58%;overflow:auto;z-index:2147483647;margin:0;padding:6px;background:rgba(0,0,0,.86);color:#00ff66;font:11px/1.35 ui-monospace,Menlo,monospace;white-space:pre-wrap;pointer-events:none;';
-const push = (tag, msg) => {
-  try {
-    box.textContent += '[' + tag + '] ' + msg + '\n';
-    if (!box.isConnected) (document.body || document.documentElement).appendChild(box);
-  } catch (e) { /* ignore */ }
-};
-window.__dbg = push;
-window.addEventListener('error', (e) => {
-  if (e && e.target && e.target !== window && e.target.tagName) {
-    push('RES', e.target.tagName + ' ' + (e.target.src || e.target.href || ''));
-  } else {
-    push('ERR', (e && e.message) + ' @ ' + (e && e.filename) + ':' + (e && e.lineno) + ':' + (e && e.colno));
-  }
-}, true);
-window.addEventListener('unhandledrejection', (e) => {
-  const r = e && e.reason;
-  push('REJ', (r && (r.stack || r.message)) || String(r));
-});
-const _err = console.error.bind(console);
-console.error = function () { try { push('CE', Array.prototype.map.call(arguments, (x) => (x && x.stack) || String(x)).join(' ')); } catch (_) {} _err.apply(null, arguments); };
-const _warn = console.warn.bind(console);
-console.warn = function () { try { push('CW', Array.prototype.map.call(arguments, String).join(' ')); } catch (_) {} _warn.apply(null, arguments); };
-push('BOOT', 'origin=' + location.origin + ' | proto=' + location.protocol + ' | path=' + location.pathname);
-push('UA', navigator.userAgent.slice(0, 70));
-try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); push('LS', 'ok'); } catch (e) { push('LS', 'FAIL ' + e.name + ': ' + e.message); }
-try { const c = document.createElement('canvas'); push('GL', c.getContext('webgl') ? 'webgl ok' : 'webgl NULL'); } catch (e) { push('GL', 'FAIL ' + e.name); }
-try { push('IDB', window.indexedDB ? 'present' : 'missing'); } catch (e) { push('IDB', 'FAIL'); }
-JSEOF
-          node --check "$SRC/debug-overlay.js"
+          cp -f ci/debug-overlay.js "$SRC/debug-overlay.js"
           perl -0pi -e 's{\A}{import "./debug-overlay.js";\n}' "$SRC/main.jsx"
           {
             echo '--- main.jsx head ---'
@@ -204,7 +172,7 @@ JSEOF
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ipa-unsigned-v3-debug
-          name: AstraEditor unsigned IPA v3 (on-screen debug overlay)
+          name: AstraEditor unsigned IPA v3 (debug overlay)
           fail_on_unmatched_files: false
           files: |
             work/AstraEditor/desktop/mobile/AstraEditor.ipa
