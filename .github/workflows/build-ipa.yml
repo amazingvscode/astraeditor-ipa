@@ -5,6 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: build-ipa
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -97,6 +101,22 @@ jobs:
           set -o pipefail
           (pnpm tauri ios init --ci 2>&1 || pnpm tauri ios init 2>&1) | tee "$LOGS/07-ios-init.log"
 
+      - name: Patch iOS project for unsigned build
+        working-directory: work/AstraEditor/desktop/mobile
+        run: |
+          set -euxo pipefail
+          PBX=src-tauri/gen/apple/astra-editor.xcodeproj/project.pbxproj
+          test -f "$PBX"
+          perl -0pi -e 's/(CODE_SIGN_STYLE = )Automatic;/${1}Manual;/g' "$PBX"
+          perl -0pi -e 's/(DEVELOPMENT_TEAM = )[^;]+;/${1}"";/g' "$PBX"
+          perl -0pi -e 's/(CODE_SIGN_IDENTITY = )[^;]+;/${1}"";/g' "$PBX"
+          perl -0pi -e 's/(PROVISIONING_PROFILE_SPECIFIER = )[^;]+;/${1}"";/g' "$PBX"
+          perl -0pi -e 's/(buildSettings = \{\n)/$1\t\t\t\tCODE_SIGNING_ALLOWED = NO;\n\t\t\t\tCODE_SIGNING_REQUIRED = NO;\n/g' "$PBX"
+          {
+            echo '--- signing keys after patch ---'
+            grep -n 'CODE_SIGN\|DEVELOPMENT_TEAM\|PROVISIONING' "$PBX" || true
+          } | tee "$LOGS/08-pbxproj.log"
+
       - name: Tauri iOS build (signing disabled via build settings)
         working-directory: work/AstraEditor/desktop/mobile
         run: |
@@ -110,7 +130,7 @@ jobs:
             echo '--- archives and ipa ---'
             find src-tauri/gen/apple src-tauri/target -maxdepth 10 \( -name '*.xcarchive' -o -name '*.ipa' \) 2>/dev/null || true
           } 2>&1 | tee -a "$LOGS/09-tauri-ios-build.log"
-          cp -f src-tauri/gen/apple/project.pbxproj "$LOGS/project.pbxproj" || true
+          cp -f src-tauri/gen/apple/astra-editor.xcodeproj/project.pbxproj "$LOGS/project.pbxproj" || true
 
       - name: Package unsigned IPA
         working-directory: work/AstraEditor/desktop/mobile
