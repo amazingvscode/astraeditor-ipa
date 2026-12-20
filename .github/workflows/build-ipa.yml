@@ -22,6 +22,9 @@ jobs:
       LOGS: ${{ github.workspace }}/logs
       ROOT: ${{ github.workspace }}/work
     steps:
+      - name: Checkout build scripts (self)
+        uses: actions/checkout@v4
+
       - name: Toolchain snapshot
         run: |
           mkdir -p "$LOGS"
@@ -63,6 +66,12 @@ jobs:
           set -o pipefail
           rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios 2>&1 | tee "$LOGS/02-rust.log"
 
+      - name: Patch mobile webpack config (fonts / hoisted pkg paths / concatenation)
+        run: |
+          set -euxo pipefail
+          cp ci/mobile.webpack.config.cjs "$ROOT/AstraEditor/desktop/mobile/webpack.config.cjs"
+          node --check "$ROOT/AstraEditor/desktop/mobile/webpack.config.cjs"
+
       - name: pnpm install (desktop workspace + packages)
         working-directory: work/AstraEditor/desktop
         run: |
@@ -73,7 +82,7 @@ jobs:
         working-directory: work/AstraEditor/desktop/mobile
         run: |
           set -o pipefail
-          pnpm build 2>&1 | tee "$LOGS/04-frontend.log"
+          NODE_OPTIONS=--max-old-space-size=6144 pnpm build 2>&1 | tee "$LOGS/04-frontend.log"
 
       - name: Tauri iOS init
         working-directory: work/AstraEditor/desktop/mobile
