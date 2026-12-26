@@ -105,7 +105,7 @@ jobs:
           STARED="$ROOT/AstraEditor/AstraEditor/packages/scratch-gui/src/reducers/project-state.js"
           node ci/patch-state-reducer.js "$STARED" | tee "$LOGS/05d-reducer.log"
 
-      - name: Add on-screen debug overlay
+      - name: Add on-screen + network debug overlay
         run: |
           set -euxo pipefail
           SRC="$ROOT/AstraEditor/desktop/mobile/src"
@@ -160,13 +160,21 @@ jobs:
           } 2>&1 | tee -a "$LOGS/09-tauri-ios-build.log"
           cp -f src-tauri/gen/apple/astra-editor.xcodeproj/project.pbxproj "$LOGS/project.pbxproj" || true
 
-      - name: Package unsigned IPA
+      - name: Patch Info.plist (ATS + local network) and package IPA
         working-directory: work/AstraEditor/desktop/mobile
         run: |
           set -euxo pipefail
           APP=$(find src-tauri/gen/apple src-tauri/target "$HOME/Library/Developer/Xcode/DerivedData" -maxdepth 12 -type d -name '*.app' | head -n 1)
           echo "APP=$APP" | tee "$LOGS/10-package.log"
           test -n "$APP"
+          PL="$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Delete :NSAppTransportSecurity" "$PL" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity dict" "$PL" || true
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true" "$PL" || /usr/libexec/PlistBuddy -c "Set :NSAppTransportSecurity:NSAllowsArbitraryLoads true" "$PL"
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true" "$PL" || /usr/libexec/PlistBuddy -c "Set :NSAppTransportSecurity:NSAllowsLocalNetworking true" "$PL"
+          /usr/libexec/PlistBuddy -c "Add :NSLocalNetworkUsageDescription string AstraEditor connects to your PC on the same Wi-Fi to upload debug logs" "$PL" || /usr/libexec/PlistBuddy -c "Set :NSLocalNetworkUsageDescription AstraEditor connects to your PC on the same Wi-Fi to upload debug logs" "$PL"
+          plutil -lint "$PL"
+          plutil -p "$PL" | tee "$LOGS/10a-plist.log"
           rm -rf out && mkdir -p out/Payload
           cp -R "$APP" out/Payload/
           cd out && zip -qry AstraEditor.ipa Payload
@@ -177,8 +185,8 @@ jobs:
         if: always()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ipa-unsigned-v4-debug
-          name: AstraEditor unsigned IPA v4 (state machine + network logs)
+          tag_name: ipa-unsigned-v5-netlog
+          name: AstraEditor unsigned IPA v5 (netlog + ATS)
           fail_on_unmatched_files: false
           files: |
             work/AstraEditor/desktop/mobile/AstraEditor.ipa
